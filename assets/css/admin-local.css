@@ -1,0 +1,71 @@
+/* ===== Sidebar fixed vertically & horizontally + true LTR/RTL flip ===== */
+
+/* السايدبار ثابت + نكسر أي تموضع قديم (left/right) */
+.admin-shell .sidebar{
+  position: fixed !important;
+  /* نرجّع أي قيم قديمة لـ left/right */
+  left: auto !important;
+  right: auto !important;
+
+  /* تثبيت رأسي */
+  top: 0 !important;
+  bottom: 0 !important;
+
+  /* التمركز المنطقي (يقلب تلقائيًا مع RTL) */
+  inset-inline-start: 0 !important;
+
+  width: 260px !important;
+  z-index: 1000 !important;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;                     /* سكرول داخلي لو القائمة طويلة */
+  -webkit-overflow-scrolling: touch;
+
+  /* ألوانك الحالية (اختياري) */
+  background: #0F2A4A;
+  color: #fff;
+}
+
+/* فرض صريح للحالتين لتفادي أي تضارب من ثيم قديم */
+html[dir="ltr"] .admin-shell .sidebar{
+  left: 0 !important;
+  right: auto !important;
+  inset-inline-start: 0 !important;
+  inset-inline-end: auto !important;
+}
+
+html[dir="rtl"] .admin-shell .sidebar{
+  left: auto !important;
+  right: 0 !important;
+  inset-inline-start: auto !important;
+  inset-inline-end: 0 !important;
+}
+
+/* المحتوى يسيب مساحة السايدبار من ناحية بداية السطر (LTR/RTL) */
+.admin-shell .content{
+  /* نشيل أي مارجن قديم */
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+
+  /* المارجن المنطقي */
+  margin-inline-start: 260px !important;
+  margin-inline-end: 0 !important;
+
+  min-width: 0; /* علشان السكرول الأفقي يشتغل طبيعي */
+}
+
+/* في RTL نخلي المسافة ناحية اليمين */
+html[dir="rtl"] .admin-shell .content{
+  margin-inline-start: 0 !important;
+  margin-inline-end: 260px !important;
+}
+
+/* الحاوية العامة زي ما هي */
+.admin-shell .layout{ position: relative; }
+
+/* تحسين شكل الاسكرول للسايدبار (اختياري) */
+.admin-shell .sidebar::-webkit-scrollbar{ width: 10px }
+.admin-shell .sidebar::-webkit-scrollbar-thumb{ background:#173b63; border-radius:10px }
+.admin-shell .sidebar::-webkit-scrollbar-track{ background:transparent }
+
+
